@@ -48,6 +48,77 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
+    /* شاشة التحميل الافتتاحية (Preloader) */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-grad);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(109, 40, 217, 0.25);
+      border: 2px solid var(--border);
+      animation: logoPulse 1.6s ease-in-out infinite;
+    }
+    .preloader-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preloader-track {
+      width: 170px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--soft-pill-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .preloader-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      animation: preloaderSlide 1.15s ease-in-out infinite;
+    }
+    .preloader-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @keyframes preloaderSlide {
+      0% { transform: translateX(-110%); width: 45%; }
+      50% { width: 65%; }
+      100% { transform: translateX(240%); width: 45%; }
+    }
+
     /* حركة الكروت العائمة حوالين الصورة */
     @keyframes floatBadge {
       0%, 100% {
@@ -920,6 +991,17 @@
 </head>
 <body>
 
+  <!-- شاشة التحميل الافتتاحية -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-logo">
+      <img src="logo.png" alt="AM" onerror="this.style.display='none'; this.parentElement.textContent='AM';" />
+    </div>
+    <div class="preloader-track">
+      <div class="preloader-bar"></div>
+    </div>
+    <span class="preloader-label">Loading Portfolio</span>
+  </div>
+
   <header class="navbar">
     <div class="nav-inner">
       <a class="brand-logo" href="#">
@@ -1095,9 +1177,9 @@
               data-overview="Multi-page Power BI analytics solution tracking customer demographics, traffic sources, total revenue (105.7K), profit (88.1K), and profit margin (83.3%) across 2024–2026."
               data-insight="The apparent dip in 2026 figures reflects an incomplete year-to-date dataset rather than an operational drop, highlighting the importance of period-completeness context during review."
               data-recs="Validate full-year data completeness before year-over-year comparisons and focus marketing budget on top-performing traffic channels and high-margin customer segments."
-              data-github="https://github.com/abdallahmgdy21-dot"
+              data-github="https://github.com/abdallahmgdy21-dot/ecommerce-customer-financial-analytics"
             >Preview &amp; Gallery &rarr;</button>
-            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot/ecommerce-customer-financial-analytics" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
@@ -1128,9 +1210,9 @@
               data-overview="Multi-page workforce analytics report covering 94 employees, total payroll (1.2M), average salary (13.3K), department distribution, tenure, and annual evaluation trends (2019–2020)."
               data-insight="The 2020 performance drop across departments strongly aligns with stagnant salaries remaining unchanged since 2019, while scatter analysis reveals no direct alignment between years of experience and pay."
               data-recs="Review compensation bands for fairness and tie structured annual performance evaluations and incentives to clear KPIs and career progression."
-              data-github="https://github.com/abdallahmgdy21-dot"
+              data-github="https://github.com/abdallahmgdy21-dot/HR-workforce-insight-dashboard"
             >Preview &amp; Gallery &rarr;</button>
-            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot/HR-workforce-insight-dashboard" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
@@ -1161,9 +1243,9 @@
               data-overview="End-to-end operational database and analytical reporting solution for a language institute covering student enrollment, financials, attendance, batches, exam performance, and student profiles."
               data-insight="Designed the LanguageInstituteERP relational schema and seed data in SQL Server, built SSIS ETL workflows loading LanguageInstituteDW, and delivered interactive multi-page Power BI dashboards."
               data-recs="Track attendance and exam trends early by batch and branch to support students at risk and balance instructor and session scheduling."
-              data-github="https://github.com/abdallahmgdy21-dot"
+              data-github="https://github.com/abdallahmgdy21-dot/language-institute-ERP-DW"
             >Preview &amp; Gallery &rarr;</button>
-            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot/language-institute-ERP-DW" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
@@ -1194,9 +1276,9 @@
               data-overview="Multi-page decision-support dashboard covering 154.6M revenue, 57.8M profit, customer segmentation, product performance, and 3,940 delayed orders."
               data-insight="The 2019 revenue decline aligns with order delays caused by shifting warehouse load across years (one warehouse in 2017, two in 2018, and two different warehouses in 2019), alongside 7 stagnant products at 3M each and Product 20 with zero sales."
               data-recs="Rebalance fulfillment load across warehouses to reduce order delays, and review stagnant and zero-sale SKUs for targeted promotion, repricing, or catalog rationalization."
-              data-github="https://github.com/abdallahmgdy21-dot"
+              data-github="https://github.com/abdallahmgdy21-dot/strategic-decisions-analytics"
             >Preview &amp; Gallery &rarr;</button>
-            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot" target="_blank" rel="noopener">GitHub</a>
+            <a class="card-btn-outline" href="https://github.com/abdallahmgdy21-dot/strategic-decisions-analytics" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
 
@@ -1405,6 +1487,21 @@
 
   <script>
     (function () {
+      // إخفاء شاشة التحميل الافتتاحية بسلاسة بعد تحميل الصفحة
+      var preloader = document.getElementById("preloader");
+      function hidePreloader() {
+        if (!preloader || preloader.classList.contains("hidden")) return;
+        setTimeout(function () {
+          preloader.classList.add("hidden");
+        }, 550);
+      }
+      if (document.readyState === "complete") {
+        hidePreloader();
+      } else {
+        window.addEventListener("load", hidePreloader);
+        setTimeout(hidePreloader, 2200);
+      }
+
       // تبديل الوضع الليلي والنهاري
       var themeBtn = document.getElementById("themeToggle");
       if (themeBtn) {
